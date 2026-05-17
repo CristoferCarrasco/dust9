@@ -32,12 +32,20 @@ body:not(.shop-open) { cursor: none; }
 #game-wrap { position: fixed; inset: 0; display: flex; flex-direction: column; }
 #viewport-p1 { position: relative; width: 100%; height: 100%; transition: height .3s; overflow: hidden; }
 #viewport-p2 { position: relative; width: 100%; height: 0; overflow: hidden; transition: height .3s; }
+#viewport-p3 { position: relative; width: 100%; height: 0; overflow: hidden; transition: height .3s; }
 body.splitscreen #viewport-p1 { height: 50%; }
 body.splitscreen #viewport-p2 { height: 50%; }
-#c1, #c2 { display: block; width: 100%; height: 100%; }
+/* Modo 3 jugadores: tres bandas horizontales (~33%) */
+body.splitscreen.splitscreen3 #viewport-p1 { height: 33.33%; }
+body.splitscreen.splitscreen3 #viewport-p2 { height: 33.33%; }
+body.splitscreen.splitscreen3 #viewport-p3 { height: 33.34%; }
+#c1, #c2, #c3 { display: block; width: 100%; height: 100%; }
 
 #split-divider { position: fixed; top: 50%; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #fc0 15%, #fc0 85%, transparent); z-index: 40; display: none; transform: translateY(-50%); pointer-events: none; }
+#split-divider-2 { position: fixed; top: 66.66%; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #fc0 15%, #fc0 85%, transparent); z-index: 40; display: none; transform: translateY(-50%); pointer-events: none; }
 body.splitscreen #split-divider { display: block; }
+body.splitscreen.splitscreen3 #split-divider { top: 33.33%; }
+body.splitscreen.splitscreen3 #split-divider-2 { display: block; }
 .split-label { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #fc0; background: rgba(0,0,0,.7); padding: 2px 10px; letter-spacing: 2px; z-index: 25; display: none; border: 1px solid rgba(255,200,0,.3); }
 body.splitscreen .split-label { display: block; }
 
@@ -253,6 +261,7 @@ body.is-mobile .m-close-shop { display: block; }
   </div>
 
   <div id="split-divider"></div>
+  <div id="split-divider-2"></div>
 
   <!-- VIEWPORT JUGADOR 2 -->
   <div id="viewport-p2">
@@ -274,6 +283,28 @@ body.is-mobile .m-close-shop { display: block; }
     <div class="round-banner"><div class="rb-main" id="rbm2"></div><div class="rb-sub" id="rbs2"></div><div class="rb-hint" id="rbh2"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr2">RONDA 1</div><div class="rt-kills" id="rtk2"></div></div><div class="gp-ind connected" id="gpi2">🎮 Sin mando</div>
     <div class="shop-overlay" id="shop2"><div class="spanel"><h2 id="stitle2">🛒 Armería J2 — D-Pad/LS mover · A comprar · B/Y cerrar</h2><div class="shop-cr" id="scr2"></div><div class="ss"><h3>⚔ Armas</h3><div class="si-grid" id="sw2"></div></div><div class="ss"><h3>🛡 Equipamiento y Consumibles</h3><div class="si-grid" id="sa2"></div></div></div></div>
+  </div>
+
+  <!-- VIEWPORT JUGADOR 3 (Teclado lado derecho) -->
+  <div id="viewport-p3">
+    <canvas id="c3"></canvas>
+    <div class="split-label">J3 — TECLADO (Flechas)</div>
+    <div class="xhair" id="xh3"></div>
+    <div class="scope-overlay" id="scope3"><div class="scope-lines"></div><div class="scope-dot"></div></div>
+    <div class="flash-effect" id="flash3"></div>
+    <div class="invincible-ind" id="inv3">ESCUDO: ACTIVO</div>
+    <div class="energy-ind" id="nrg3">ENERGÍA: 2.0x SPRINT</div>
+    <div class="radar" id="radar3"><div class="radar-fow" id="rfow3"></div><div class="radar-self"></div><div id="rblips3"></div></div>
+    <div class="p-hud">
+      <div class="hud-l"><div class="hlbl">SALUD</div><div class="hp-num" id="hp3">100</div><div class="hp-bar"><div class="hp-fill" id="hpf3" style="width:100%"></div></div><div class="hlbl" style="margin-top:6px">CHALECO</div><div class="arm-num" id="arm3">—</div><div class="arm-bar"><div class="arm-fill" id="armf3" style="width:0%"></div></div></div>
+      <div class="hud-r"><div class="wep-name" id="wname3">CUCHILLO</div><div class="ammo-big" id="ammo3">∞</div><div class="ammo-small" id="ammosm3"></div></div>
+    </div>
+    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num" id="cr3">1000</div></div>
+    <div class="p-slots"><div class="slot on" id="sl3a">1 · CUCHILLO</div><div class="slot" id="sl3b">2 · —</div><div class="slot" id="sl3c">3 · —</div><div class="slot" id="sl3d">4 · FLASH</div><div class="slot" id="sl3e">5 · HUMO</div><div class="slot" id="sl3f">6 · MINA</div><div class="slot" id="sl3g">7 · CUCHI.ARR.</div><div class="slot" id="sl3h">8 · GAS</div><div class="slot" id="sl3i">9 · TRAMPA</div></div>
+    <div class="reload-ind" id="ri3">RECARGANDO...</div><div class="killfeed" id="kf3"></div><div class="interact-prompt" id="int3"></div><div class="hit-ind" id="hi3">✖</div><div class="dmg-vig" id="dv3"></div>
+    <div class="round-banner"><div class="rb-main" id="rbm3"></div><div class="rb-sub" id="rbs3"></div><div class="rb-hint" id="rbh3"></div></div>
+    <div class="round-tracker"><div class="rt-round" id="rtr3">RONDA 1</div><div class="rt-kills" id="rtk3"></div></div><div class="gp-ind" id="gpi3"></div>
+    <div class="shop-overlay" id="shop3"><div class="spanel"><h2 id="stitle3">🛒 Armería J3 — Flechas mover · Enter comprar · P/N cerrar</h2><div class="shop-cr" id="scr3"></div><div class="ss"><h3>⚔ Armas</h3><div class="si-grid" id="sw3"></div></div><div class="ss"><h3>🛡 Equipamiento y Consumibles</h3><div class="si-grid" id="sa3"></div></div></div></div>
   </div>
 
   <!-- Controles Mobile -->
@@ -307,9 +338,11 @@ body.is-mobile .m-close-shop { display: block; }
   <div id="main-menu" style="display:none; flex-direction: column; align-items: center;">
       <button class="menu-btn" id="btn-local">Jugar Solo / SplitScreen (Bots)</button>
       <button class="menu-btn" id="settingsbtn" style="margin-top: 20px;">AJUSTES Y SENSIBILIDAD</button>
-      <p style="color: #aaa; font-size: 11px; margin-top: 20px; max-width: 400px; text-align: center;">
-          <strong style="color:#fc0">P + Espacio</strong> · pantalla dividida (J2 con mando)<br>
-          <strong style="color:#fc0">Q / F</strong> o rueda del ratón · cambiar de arma · Mando: <strong style="color:#fc0">L1 / R1</strong><br>
+      <p style="color: #aaa; font-size: 11px; margin-top: 20px; max-width: 460px; text-align: center;">
+          <strong style="color:#fc0">Espacio + P</strong> · alterna pantalla: 1 → 2 → 3 jugadores<br>
+          <strong style="color:#fc0">2 jugadores</strong>: J1 · teclado/ratón · J2 · mando (gamepad)<br>
+          <strong style="color:#fc0">3 jugadores</strong>: J1 · WASD/ratón · J2 · mando · J3 · flechas + IJKL (mira) + RShift salto · U sprint · M agacharse · O recargar · P tienda · Enter disparar · RCtrl apuntar · N interactuar · Y/H cambiar arma · . mina<br>
+          <strong style="color:#fc0">Q / F</strong> o rueda del ratón · cambiar de arma (J1) · Mando: <strong style="color:#fc0">L1 / R1</strong><br>
           En móviles, usa los controles en pantalla.
       </p>
   </div>
@@ -399,7 +432,21 @@ const PH = 1.7, PR = 0.28, ER = 0.35, MAX_ROUNDS = 10;
 let locked = false;
 let gameActive = false;
 let splitActive = false;
+// Modo de pantalla dividida: 0 = sin split, 1 = 2 jugadores, 2 = 3 jugadores.
+// Toggle Espacio+P cicla 0 -> 1 -> 2 -> 0.
+let splitMode = 0;
 let BIND_P1 = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', crouch: 'ControlLeft', reload: 'KeyR', w1: 'Digit1', w2: 'Digit2', w3: 'Digit3', w4: 'Digit4', w5: 'Digit5', w6: 'Digit6', w7: 'Digit7', w8: 'Digit8', w9: 'Digit9', wepPrev: 'KeyQ', wepNext: 'KeyF', shop: 'KeyB', shoot: 'Mouse0', aim: 'Mouse2', interact: 'KeyE', score: 'Tab', placeMine: 'KeyG' };
+// Bindings J3 (teclado mitad derecha, sin ratón). Mira con I/J/K/L. Sólo activo en split a 3.
+// Teclas elegidas para que no choquen con BIND_P1 y queden todas en el lado derecho del teclado.
+let BIND_P3 = {
+    up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight',
+    lookUp: 'KeyI', lookDown: 'KeyK', lookLeft: 'KeyJ', lookRight: 'KeyL',
+    jump: 'ShiftRight', sprint: 'KeyU', crouch: 'KeyM',
+    reload: 'KeyO', shop: 'KeyP', shoot: 'Enter', aim: 'ControlRight',
+    interact: 'KeyN', placeMine: 'Period',
+    wepPrev: 'KeyY', wepNext: 'KeyH',
+    w1: 'Digit0' // sólo necesitamos cuchillo via cycle; dejamos un slot dummy
+};
  
 // Bindings de mando (índices estándar Xbox/PS) — preconfigurados, reasignables
 // Botones: A=0, B=1, X=2, Y=3, LB=4, RB=5, LT=6, RT=7, Back=8, Start=9, LS=10, RS=11, Up=12, Down=13, Left=14, Right=15
@@ -523,6 +570,8 @@ const r1 = new THREE.WebGLRenderer({ canvas: document.getElementById('c1'), anti
 r1.setPixelRatio(prLimited); r1.shadowMap.enabled = !isMobile; r1.shadowMap.type = THREE.PCFSoftShadowMap; r1.autoClear = false; 
 const r2 = new THREE.WebGLRenderer({ canvas: document.getElementById('c2'), antialias: false, powerPreference: 'high-performance', stencil: false }); 
 r2.setPixelRatio(prLimited); r2.shadowMap.enabled = !isMobile; r2.shadowMap.type = THREE.PCFSoftShadowMap; r2.autoClear = false; 
+const r3 = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: false, powerPreference: 'high-performance', stencil: false }); 
+r3.setPixelRatio(prLimited); r3.shadowMap.enabled = !isMobile; r3.shadowMap.type = THREE.PCFSoftShadowMap; r3.autoClear = false; 
  
 // Limitar el filtrado anisotrópico al mínimo (1) para evitar el "filtrado anisotrópico intenso" no deseado.
 // En three.js 0.128 esto se aplica a cada textura individualmente, pero algunos drivers usan un anisotropy alto por defecto.
@@ -532,7 +581,7 @@ THREE.TextureLoader.prototype.load = function(url, onLoad, onProgress, onError) 
     return _origTexLoad.call(this, url, function(tex){ tex.anisotropy = 1; if (onLoad) onLoad(tex); }, onProgress, onError);
 };
 
-let composer1 = null, composer2 = null;
+let composer1 = null, composer2 = null, composer3 = null;
 
 // --- GAME LOGIC & HELPERS ---
 let mapMeshes = [], medkits = [], droppedWeapons = [], SPAWNS = [{x: 0, y: 20, z: 0}], mapBounds = null, killZ = -50;
@@ -743,7 +792,7 @@ function detonateExplosion(pos, splashDmg, splashRadius, attacker) {
         }
     }
     // Daño a jugadores locales (split)
-    [P1, P2].forEach(p => {
+    activePlayers().forEach(p => {
         if (!p || p.dead) return;
         const dx = p.cam.position.x - pos.x, dy = (p.cam.position.y - 0.8) - pos.y, dz = p.cam.position.z - pos.z;
         const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
@@ -797,7 +846,7 @@ function updateBearTraps(dt) {
         const trigR = 0.55;
         let triggered = false;
         // Jugadores: inmoviliza 3s
-        [P1, P2].forEach(p => {
+        activePlayers().forEach(p => {
             if (triggered || !p || p.dead) return;
             const dx = p.cam.position.x - t.x, dz = p.cam.position.z - t.z;
             const dy = (p.cam.position.y - PH) - t.y;
@@ -890,7 +939,7 @@ function updateGasClouds(dt) {
         if (c.dmgTick <= 0) {
             c.dmgTick = GAS_TICK_INTERVAL;
             // Daño a jugadores
-            [P1, P2].forEach(p => {
+            activePlayers().forEach(p => {
                 if (!p || p.dead) return;
                 const dx = p.cam.position.x - c.x, dz = p.cam.position.z - c.z;
                 const dy = (p.cam.position.y - 0.8) - c.y;
@@ -949,7 +998,7 @@ function updateMines(dt) {
             const trigR = 0.55;
             let triggered = false;
             // Jugadores
-            [P1, P2].forEach(p => {
+            activePlayers().forEach(p => {
                 if (triggered || !p || p.dead) return;
                 const dx = p.cam.position.x - m.x, dz = p.cam.position.z - m.z;
                 const dy = (p.cam.position.y - PH) - m.y;
@@ -1005,7 +1054,7 @@ function updateRockets(dt) {
             }
         }
         if (!exploded && splitActive) {
-            [P1, P2].forEach(p => {
+            activePlayers().forEach(p => {
                 if (exploded || !p || p.dead || p === r.owner) return;
                 const dx = p.cam.position.x - r.mesh.position.x, dy = (p.cam.position.y - 0.8) - r.mesh.position.y, dz = p.cam.position.z - r.mesh.position.z;
                 if (dx*dx + dy*dy + dz*dz < 0.7*0.7) { detonateExplosion(r.mesh.position.clone(), r.splashDmg, r.splashRadius, r.owner); exploded = true; }
@@ -1064,7 +1113,7 @@ function updateThrownKnives(dt) {
                 if (dx*dx + dy*dy + dz*dz < 0.6*0.6) { hitTarget = { kind: 'enemy', ref: e }; break; }
             }
             if (!hitTarget && splitActive) {
-                [P1, P2].forEach(pp => {
+                activePlayers().forEach(pp => {
                     if (hitTarget || !pp || pp.dead || pp === k.owner) return;
                     const dx = pp.cam.position.x - k.mesh.position.x, dy = (pp.cam.position.y - 0.8) - k.mesh.position.y, dz = pp.cam.position.z - k.mesh.position.z;
                     if (dx*dx + dy*dy + dz*dz < 0.55*0.55) hitTarget = { kind: 'player', ref: pp };
@@ -1111,7 +1160,7 @@ function updateThrownKnives(dt) {
 }
  
 function detonateFlashbang(pos) {
-    let players = [P1]; if (splitActive) players.push(P2);
+    let players = [P1]; if (splitActive) players.push(P2); if (splitMode === 2) players.push(P3);
     for(let p of players) {
         if (p.dead) continue; let dist = p.cam.position.distanceTo(pos);
         const dirToFlash = pos.clone().sub(p.cam.position).normalize(); const camDir = new THREE.Vector3(0, 0, -1).applyQuaternion(p.cam.quaternion); const angle = camDir.angleTo(dirToFlash);
@@ -1214,31 +1263,37 @@ function createPlayerModel(colorHex) {
 
 function makeP(idx, sx, sz, yaw) {
   const cam = new THREE.PerspectiveCamera(75, 1, .1, 1000); cam.position.set(sx, PH, sz); cam.rotation.order = 'YXZ'; cam.rotation.y = yaw; scene.add(cam);
-  const model = createPlayerModel(idx === 0 ? 0x2266ff : 0xff2222); scene.add(model);
-  const renderer = idx === 0 ? r1 : r2;
+  const colorByIdx = [0x2266ff, 0xff2222, 0x22ff66];
+  const model = createPlayerModel(colorByIdx[idx] || 0xffffff); scene.add(model);
+  const renderer = idx === 0 ? r1 : (idx === 1 ? r2 : r3);
   
   let composer = null;
   // EffectComposer eliminado: el bloom estaba desactivado y consumía un render-target extra por frame.
   // Renderizamos directo a la pantalla (composer === null) en todos los dispositivos.
   
-  if (idx === 0) composer1 = composer; else composer2 = composer;
+  if (idx === 0) composer1 = composer; else if (idx === 1) composer2 = composer; else composer3 = composer;
 
   // === Layers para splitscreen ===
-  // Layer (idx+1) = modelo del jugador (no visible para sí mismo, sí para el otro)
-  // Cada cámara mantiene layer 0 (default) + la layer del modelo del OTRO jugador.
+  // Layer (idx+1) = modelo del jugador (no visible para sí mismo, sí para los otros)
+  // Cada cámara mantiene layer 0 (default) + las layers de los modelos de los OTROS jugadores.
   model.traverse(c => c.layers.set(idx + 1));
-  // P1.cam: ve layer 0 + layer 2 (modelo de P2). P2.cam: ve layer 0 + layer 1 (modelo de P1).
-  cam.layers.enable(idx === 0 ? 2 : 1);
+  // P1.cam ve layer 2 (P2) y 6 (P3). P2.cam ve layer 1 (P1) y 6 (P3). P3.cam ve layer 1 (P1) y 2 (P2).
+  // Nota: usamos idx+1 (1,2) para P1/P2 como antes. Para P3 usamos layer 6 (las 3..5 ya están reservadas para halos HV).
+  if (idx === 2) { model.traverse(c => c.layers.set(6)); }
+  if (idx === 0) { cam.layers.enable(2); cam.layers.enable(6); }
+  else if (idx === 1) { cam.layers.enable(1); cam.layers.enable(6); }
+  else { cam.layers.enable(1); cam.layers.enable(2); }
   // Layer del halo de hipervisión propio: cada jugador tiene una capa única de halos
-  // - Halo P1 -> layer 3, Halo P2 -> layer 4, Halo bots/remotos -> layer 5
+  // - Halo P1 -> layer 3, Halo P2 -> layer 4, Halo P3 -> layer 7, Halo bots/remotos -> layer 5
   // La cámara con hipervisión activa habilita las layers AJENAS (no la propia).
 
   // Halo de hipervisión: pilar luminoso visible a través de paredes (depthTest off).
   // Está siempre en escena pero sólo en una layer especial; sólo se renderiza si la cámara la habilita.
-  const haloColor = idx === 0 ? 0x00aaff : 0xff4444;
+  const haloColor = colorByIdx[idx] || 0xffffff;
   const haloMat = new THREE.MeshBasicMaterial({ color: haloColor, transparent: true, opacity: 0.55, depthTest: false });
   const halo = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.9, 10), haloMat);
-  halo.layers.set(idx === 0 ? 3 : 4);
+  const haloLayerByIdx = [3, 4, 7];
+  halo.layers.set(haloLayerByIdx[idx]);
   halo.renderOrder = 999;
   scene.add(halo);
 
@@ -1251,6 +1306,7 @@ function makeP(idx, sx, sz, yaw) {
 
 const P1 = makeP(0, SPAWNS[0].x, SPAWNS[0].z, Math.PI * .15); 
 const P2 = makeP(1, SPAWNS[0].x, SPAWNS[0].z, Math.PI);
+const P3 = makeP(2, SPAWNS[0].x, SPAWNS[0].z, -Math.PI * .5);
 let enemies = [], round = 1, enemiesTotal = 0, enemiesKilled = 0, spawnQueue = 0, spawnTimer = 0, roundActive = false, gameOver = false;
 // Cola de respawn de bots: cuando un bot muere, se añade un timer y reaparece tras X segundos.
 // Esto NO afecta al avance de rondas (que se basa en enemiesKilled vs enemiesTotal).
@@ -1285,16 +1341,21 @@ class Enemy {
   
   _drawHP() { const c = this._hpCtx; const p = this.hp / this.maxHp; c.clearRect(0, 0, 64, 12); c.fillStyle = '#222'; c.fillRect(0, 0, 64, 12); c.fillStyle = p > .5 ? '#0f0' : p > .25 ? '#f80' : '#f00'; c.fillRect(1, 1, Math.round(62 * p), 10); this._hpTex.needsUpdate = true; }
   
-  update(dt, p1pos, p2pos) {
+  update(dt, p1pos, p2pos, p3pos) {
     if (this.dead) return;
     if (this.stunTimer > 0) { this.stunTimer -= dt; if (this.mixer) this.mixer.update(dt); return; }
     if (this.mixer) { this.mixer.update(dt); }
     
     const d1 = p1pos ? d2(this.x, this.z, p1pos.x, p1pos.z) : Infinity; 
     const d2v = p2pos ? d2(this.x, this.z, p2pos.x, p2pos.z) : Infinity;
-    const target = d1 <= d2v ? p1pos : p2pos; if (!target) return;
+    const d3 = p3pos ? d2(this.x, this.z, p3pos.x, p3pos.z) : Infinity;
+    let target = null, minD = Infinity;
+    if (d1 < minD) { minD = d1; target = p1pos; }
+    if (d2v < minD) { minD = d2v; target = p2pos; }
+    if (d3 < minD) { minD = d3; target = p3pos; }
+    if (!target) return;
     
-    const tdist = Math.sqrt(Math.min(d1, d2v)); const dx = target.x - this.x; const dz = target.z - this.z;
+    const tdist = Math.sqrt(minD); const dx = target.x - this.x; const dz = target.z - this.z;
     this.angle = Math.atan2(dx, dz); this.group.rotation.y = this.angle; this.hpBar.lookAt(target);
     if (this.hitFlash > 0) { this.hitFlash--; if(this.model) { this.model.traverse(c => { if(c.isMesh && c.material) { c.material.emissive = new THREE.Color(this.hitFlash > 0 ? 0x550000 : 0x000000); } }); } }
     
@@ -1691,6 +1752,8 @@ function doRay(p, w, spread) {
   
   for (const e of enemies) { if (!e.dead) checkT(e, false, false); }
   const op = p.idx === 0 ? P2 : P1; if (splitActive && !op.dead) checkT(op, true, false);
+  // En modo 3 jugadores, también pueden disparar al tercer jugador (si no es uno mismo)
+  if (splitMode === 2 && P3 && p !== P3 && !P3.dead) { checkT(P3, true, false); }
  
   if (bestTarget && bestZ) {
     p.stats.hits++; const isHead = (bestZ === 'head'); if (isHead) p.stats.headshots++;
@@ -1717,11 +1780,15 @@ function meleeHit(p, w) {
     if (e.takeDamage(dmg)) { killedIds.push(e.id); enemiesKilled++; p.stats.kills++; p.credits += 100 + round * 50; kfeed(p, `☠ Eliminado! +${100 + round * 50}cr`); checkRE(); }
   }
   if (killedIds.length) enemies = enemies.filter(e => !killedIds.includes(e.id));
-  const op = p.idx === 0 ? P2 : P1;
-  if (splitActive && !op.dead) {
-      const dx = op.cam.position.x - pos.x; const dz = op.cam.position.z - pos.z; if (Math.sqrt(dx*dx + dz*dz) > w.range) return;
+  // Comprobar daño de cuchillo contra los otros jugadores locales (segun modo split).
+  const meleeTargets = [];
+  if (splitActive) meleeTargets.push(p.idx === 0 ? P2 : P1);
+  if (splitMode === 2 && P3 && p !== P3) meleeTargets.push(P3);
+  for (const op of meleeTargets) {
+      if (!op || op.dead) continue;
+      const dx = op.cam.position.x - pos.x; const dz = op.cam.position.z - pos.z; if (Math.sqrt(dx*dx + dz*dz) > w.range) continue;
       const attackDir = Math.atan2(-dx, -dz); const back = Math.abs(normA(attackDir - op.yaw)) < Math.PI * .5; const dmg = back ? w.dmgBack : w.dmgFront;
-      spawnParticles(op.cam.position, 'blood', 20, 3, 0.4); p.stats.hits++; playHitSound(false); showHit(p, false); kfeed(p, `✂ P${op.idx + 1} ${back ? 'Espalda' : 'Frente'}: -${dmg}hp`); 
+      spawnParticles(op.cam.position, 'blood', 20, 3, 0.4); p.stats.hits++; playHitSound(false); showHit(p, false); kfeed(p, `✂ P${op.idx + 1} ${back ? 'Espalda' : 'Frente'}: -${dmg}hp`);
       dmgPlayer(op, dmg, p);
   }
 }
@@ -1777,7 +1844,7 @@ function separateEnemies() {
   }
 }
 
-function syncUI() { locked = !!document.pointerLockElement; if(!isMobile) document.getElementById('plock').classList.toggle('gone', gameActive || locked || P1.shopOpen || P2.shopOpen); }
+function syncUI() { locked = !!document.pointerLockElement; if(!isMobile) document.getElementById('plock').classList.toggle('gone', gameActive || locked || P1.shopOpen || P2.shopOpen || (P3 && P3.shopOpen)); }
 document.addEventListener('pointerlockchange', syncUI);
 
 function openShop(p) { p.shopOpen = true; p.shopCursor = 0; if (p.idx === 1) { _p2ShopStickX = 0; _p2ShopStickY = 0; } if (p.idx === 0) { if (document.pointerLockElement) { document.exitPointerLock(); } document.body.classList.add('shop-open'); } buildShop(p); document.getElementById('shop' + (p.idx + 1)).classList.add('open'); syncUI(); }
@@ -2059,10 +2126,37 @@ if (isMobile) {
 }
 
 let keys = {}, mouseDown = false;
+// Lee el input del teclado para el J3 (mitad derecha del teclado).
+// Devuelve {mx, mz, dyaw, dpitch, sprint} similar al gamepad.
+function readKbP3(dt) {
+    const mx = (keys[BIND_P3.right] ? 1 : 0) - (keys[BIND_P3.left] ? 1 : 0);
+    const mz = (keys[BIND_P3.up]    ? 1 : 0) - (keys[BIND_P3.down]  ? 1 : 0);
+    // Mira con I/J/K/L. Velocidad fija (rad/s) escalada por dt.
+    const lookSpeed = 1.6; // rad/s base
+    const aimMul = P3.isAiming ? 0.5 : 1.0;
+    let dyaw = 0, dpitch = 0;
+    if (keys[BIND_P3.lookLeft])  dyaw  -= lookSpeed * aimMul * dt;
+    if (keys[BIND_P3.lookRight]) dyaw  += lookSpeed * aimMul * dt;
+    if (keys[BIND_P3.lookUp])    dpitch -= lookSpeed * aimMul * dt;
+    if (keys[BIND_P3.lookDown])  dpitch += lookSpeed * aimMul * dt;
+    const sprint = !!keys[BIND_P3.sprint];
+    return { mx, mz, dyaw, dpitch, sprint };
+}
 document.addEventListener('keydown', e => {
+  // Evitar repeticiones del SO para acciones de pulso (e.repeat === true)
+  const isRepeat = e.repeat;
   keys[e.code] = true; if (e.code === BIND_P1.crouch) P1.isCrouching = true;
   if ((e.code === 'KeyP' && keys['Space']) || (e.code === 'Space' && keys['KeyP'])) { e.preventDefault(); toggleSplit(); return; }
-  if (e.code === 'Escape' && P1.shopOpen) { closeShop(P1); return; }
+  // Bloquear scroll del navegador con flechas/espacio cuando hay un viewport activo o la partida está en marcha.
+  if (gameActive && (e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Slash' || e.code === 'Quote')) {
+      e.preventDefault();
+  }
+  if (e.code === 'Escape' && (P1.shopOpen || P2.shopOpen || P3.shopOpen)) {
+      if (P1.shopOpen) closeShop(P1);
+      if (P2.shopOpen) closeShop(P2);
+      if (P3.shopOpen) closeShop(P3);
+      return;
+  }
   
   // Limpieza al presionar ESC para ir al menú
   if (e.code === 'Escape' && gameActive) { 
@@ -2071,7 +2165,34 @@ document.addEventListener('keydown', e => {
       syncUI(); 
       return; 
   }
-  
+ 
+  // === Acciones del J3 (sólo si modo 3 jugadores y P3 no está en tienda) ===
+  if (splitMode === 2 && P3 && !P3.shopOpen) {
+      // Crouch toggle
+      if (e.code === BIND_P3.crouch && !isRepeat) { P3.isCrouching = !P3.isCrouching; }
+      // Reload
+      if (e.code === BIND_P3.reload && !isRepeat) startReload(P3);
+      // Cycle weapons
+      if (e.code === BIND_P3.wepPrev && !isRepeat) cycleWeapon(P3, -1);
+      if (e.code === BIND_P3.wepNext && !isRepeat) cycleWeapon(P3, +1);
+      // Place mine: igual que J2/mando (slot 5 + tryShoot)
+      if (e.code === BIND_P3.placeMine && !isRepeat) {
+          if ((P3.throwables.mine || 0) > 0) { switchWep(P3, 5); tryShoot(P3); }
+      }
+      // Tienda
+      if (e.code === BIND_P3.shop && !isRepeat) { e.preventDefault(); openShop(P3); return; }
+  } else if (splitMode === 2 && P3 && P3.shopOpen) {
+      // Navegación de la tienda con flechas, Enter compra, P/N cierra
+      if (!isRepeat) {
+          if (e.code === BIND_P3.left)  { moveShopCursor(P3, -1, 0); e.preventDefault(); }
+          if (e.code === BIND_P3.right) { moveShopCursor(P3,  1, 0); e.preventDefault(); }
+          if (e.code === BIND_P3.up)    { moveShopCursor(P3,  0,-1); e.preventDefault(); }
+          if (e.code === BIND_P3.down)  { moveShopCursor(P3,  0, 1); e.preventDefault(); }
+          if (e.code === BIND_P3.shoot) { buyShopCursor(P3); e.preventDefault(); return; }
+          if (e.code === BIND_P3.shop || e.code === BIND_P3.interact) { closeShop(P3); e.preventDefault(); return; }
+      }
+  }
+
   if (P1.shopOpen) return;
   if (e.code === BIND_P1.shop && !isMobile) openShop(P1); if (e.code === BIND_P1.w1) switchWep(P1, 0); if (e.code === BIND_P1.w2) switchWep(P1, 1); if (e.code === BIND_P1.w3) switchWep(P1, 2); if (e.code === BIND_P1.w4) switchWep(P1, 3); if (e.code === BIND_P1.w5) switchWep(P1, 4); if (e.code === BIND_P1.w6) switchWep(P1, 5); if (e.code === BIND_P1.w7) switchWep(P1, 6); if (e.code === BIND_P1.w8) switchWep(P1, 7); if (e.code === BIND_P1.w9) switchWep(P1, 8); if (e.code === BIND_P1.wepPrev) cycleWeapon(P1, -1); if (e.code === BIND_P1.wepNext) cycleWeapon(P1, +1); if (e.code === BIND_P1.reload) startReload(P1);
 });
@@ -2292,19 +2413,35 @@ requestAnimationFrame(pollBindCapture);
 
 function toggleSplit() {
     if (isMobile) return;
-    splitActive = !splitActive;
+    // Ciclo: 0 (single) -> 1 (2J) -> 2 (3J) -> 0
+    splitMode = (splitMode + 1) % 3;
+    splitActive = splitMode > 0;
     document.body.classList.toggle('splitscreen', splitActive);
-    // Cuando hay split, bajamos el pixel ratio porque renderizamos 2 cámaras.
-    const pr = splitActive ? Math.min(window.devicePixelRatio, 1.0) : prLimited;
-    r1.setPixelRatio(pr); r2.setPixelRatio(pr);
+    document.body.classList.toggle('splitscreen3', splitMode === 2);
+    // Cuando hay split, bajamos el pixel ratio porque renderizamos varias cámaras.
+    let pr;
+    if (splitMode === 0) pr = prLimited;
+    else if (splitMode === 1) pr = Math.min(window.devicePixelRatio, 1.0);
+    else pr = Math.min(window.devicePixelRatio, 0.85); // 3 viewports: aún más bajo
+    r1.setPixelRatio(pr); r2.setPixelRatio(pr); r3.setPixelRatio(pr);
     // Sombras dinámicas: caras al doble en split, las desactivamos para máxima fluidez.
-    const wantShadows = !isMobile && !splitActive;
+    const wantShadows = !isMobile && splitMode === 0;
     r1.shadowMap.enabled = wantShadows;
     r2.shadowMap.enabled = wantShadows;
+    r3.shadowMap.enabled = wantShadows;
     sun.castShadow = wantShadows;
+    // Si entramos en modo 3 jugadores, asegurar que P3 esté vivo.
+    if (splitMode === 2) {
+        if (P3 && P3.dead) { respawnPlayer(P3); }
+        showToast('Pantalla dividida: 3 jugadores (J1·teclado+ratón · J2·mando · J3·teclado/flechas)', 'ok', 3500);
+    } else if (splitMode === 1) {
+        showToast('Pantalla dividida: 2 jugadores (J2 con mando)', 'ok', 2500);
+    } else {
+        showToast('Pantalla unificada (1 jugador)', 'ok', 1800);
+    }
     setTimeout(resizeAll, 330);
 }
-function resizeAll() { const vp1 = document.getElementById('viewport-p1'); const vp2 = document.getElementById('viewport-p2'); chkR(r1, P1.cam, vp1, P1.vmCam, composer1); if (splitActive) { chkR(r2, P2.cam, vp2, P2.vmCam, composer2); } }
+function resizeAll() { const vp1 = document.getElementById('viewport-p1'); const vp2 = document.getElementById('viewport-p2'); const vp3 = document.getElementById('viewport-p3'); chkR(r1, P1.cam, vp1, P1.vmCam, composer1); if (splitMode >= 1) { chkR(r2, P2.cam, vp2, P2.vmCam, composer2); } if (splitMode >= 2) { chkR(r3, P3.cam, vp3, P3.vmCam, composer3); } }
 window.addEventListener('resize', resizeAll); setTimeout(resizeAll, 120);
 // chkR ahora cachea el último tamaño leído para no provocar layout reflows cada frame.
 const _chkRSizes = new WeakMap();
@@ -2322,7 +2459,15 @@ function chkR(r, cam, vp, vmCam, composer) {
         if (composer) composer.setSize(w, h);
     }
 }
-function PLEach(fn) { fn(P1); if (splitActive) fn(P2); }
+function PLEach(fn) { fn(P1); if (splitMode >= 1) fn(P2); if (splitMode >= 2) fn(P3); }
+// Devuelve los jugadores locales presentes en partida segun el modo split actual.
+// Antes era literalmente [P1, P2]; ahora incluye P3 cuando splitMode === 2.
+function activePlayers() {
+    const arr = [P1];
+    if (splitMode >= 1) arr.push(P2);
+    if (splitMode >= 2) arr.push(P3);
+    return arr;
+}
 
 function updateHUD(p) {
   const n = p.idx + 1; 
@@ -2417,7 +2562,7 @@ function resetMatchState() {
     activeMines = [];
     if (SPAWNS && SPAWNS.length > 0 && mapLoaded) spawnInitialChests(10);
     // Estado de jugadores
-    [P1, P2].forEach(p => {
+    [P1, P2, P3].forEach(p => {
         if (!p) return;
         p.hp = p.maxHp; p.armor = 0; p.maxArmor = 0;
         p.dead = false; p.shopOpen = false;
@@ -2508,6 +2653,7 @@ function checkReady() {
         // Spawnear cofres iniciales en el mapa (10 lugares fijos: respawnean en su sitio)
         spawnInitialChests(10);
         P1.dead = true; respawnPlayer(P1); P2.dead = true; respawnPlayer(P2);
+        if (P3) { P3.dead = true; respawnPlayer(P3); }
     }
 }
 
@@ -2576,12 +2722,32 @@ function loop(ts) {
         }
         updateP(P2, dt, mx2, mz2, dyaw2, dpitch2, sprint2, jumpPulse2);
     }
+
+    // ===== INPUT DEL J3 (teclado mitad derecha) =====
+    // Solo activo cuando splitMode === 2.
+    if (splitMode === 2 && !P3.shopOpen && !P3.dead) {
+        // Apuntar (mantener tecla aim) — calculado antes para que readKbP3 pueda usarlo.
+        P3.isAiming = !!keys[BIND_P3.aim];
+        const inp3 = readKbP3(dt);
+        let jumpPulse3 = false;
+        if (keys[BIND_P3.jump] && !P3._jumpWasPressed) jumpPulse3 = true;
+        P3._jumpWasPressed = !!keys[BIND_P3.jump];
+        // Disparo: tecla Enter. Para armas auto se mantiene; para no-auto sólo edge.
+        if (keys[BIND_P3.shoot]) {
+            const w3 = curW(P3);
+            if (w3) { if (w3.auto) tryShoot(P3); else if (!P3._kbShootHeld) tryShoot(P3); }
+            P3._kbShootHeld = true;
+        } else {
+            P3._kbShootHeld = false;
+        }
+        updateP(P3, dt, inp3.mx, inp3.mz, inp3.dyaw, inp3.dpitch, inp3.sprint, jumpPulse3);
+    }
     
     if (roundActive && spawnQueue > 0) { spawnTimer += dt; if (spawnTimer >= Math.max(.7, 2.8 - round * .18)) { spawnTimer = 0; spawnE(); } }
     processBotRespawns();
     {
-        const p1pos = P1.dead ? null : P1.cam.position; const p2pos = splitActive && !P2.dead ? P2.cam.position : null;
-        for (const e of enemies) e.update(dt, p1pos, p2pos); separateEnemies();
+        const p1pos = P1.dead ? null : P1.cam.position; const p2pos = splitActive && !P2.dead ? P2.cam.position : null; const p3pos = splitMode === 2 && !P3.dead ? P3.cam.position : null;
+        for (const e of enemies) e.update(dt, p1pos, p2pos, p3pos); separateEnemies();
         for (const e of enemies) { if (e.dead) continue; e.shootTimer = (e.shootTimer || 0) + dt; if (e.shootTimer >= WDATA[e.wepId].firerate / 1000 * 2.2 && e.state === 'chase') { e.shootTimer = 0; enemyShoot(e); } }
     }
     
@@ -2594,7 +2760,7 @@ function loop(ts) {
     updateThrownKnives(dt);
     updateChests(dt);
     // Decremento de Hipervisión por jugador (2 minutos máx).
-    [P1, P2].forEach(p => {
+    activePlayers().forEach(p => {
         if (!p) return;
         // Indicador HUD de hipervisión (creado on-demand)
         const indId = 'hv' + (p.idx + 1);
@@ -2627,16 +2793,21 @@ function loop(ts) {
   // Visibilidad: ya no usamos visible=false; las layers se encargan de que cada
   // jugador NO se vea a sí mismo pero sí vea al otro. Si está muerto sí lo ocultamos.
   P1.model.visible = !P1.dead;
-  if (splitActive) P2.model.visible = !P2.dead;
+  if (splitActive) P2.model.visible = !P2.dead; else P2.model.visible = false;
+  if (splitMode === 2) P3.model.visible = !P3.dead; else P3.model.visible = false;
   // Posicionar halos de hipervisión sobre la cabeza de cada jugador
   if (P1.halo) P1.halo.position.set(P1.cam.position.x, (P1.floorY || 0) + 1.0, P1.cam.position.z);
   if (P2.halo) P2.halo.position.set(P2.cam.position.x, (P2.floorY || 0) + 1.0, P2.cam.position.z);
+  if (P3 && P3.halo) P3.halo.position.set(P3.cam.position.x, (P3.floorY || 0) + 1.0, P3.cam.position.z);
   // Actualizar layers de cámara según hipervisión activa
-  // P1 con HV: ver halos de P2 (layer 4) y de bots/remotos (layer 5)
-  if (P1.hyperVision > 0) { P1.cam.layers.enable(4); P1.cam.layers.enable(5); }
-  else { P1.cam.layers.disable(4); P1.cam.layers.disable(5); }
-  if (P2.hyperVision > 0) { P2.cam.layers.enable(3); P2.cam.layers.enable(5); }
-  else { P2.cam.layers.disable(3); P2.cam.layers.disable(5); }
+  // P1 con HV: ver halos de P2 (4), P3 (7) y bots (5). P2 con HV: ver halos de P1 (3), P3 (7) y bots (5).
+  // P3 con HV: ver halos de P1 (3), P2 (4) y bots (5).
+  if (P1.hyperVision > 0) { P1.cam.layers.enable(4); P1.cam.layers.enable(5); P1.cam.layers.enable(7); }
+  else { P1.cam.layers.disable(4); P1.cam.layers.disable(5); P1.cam.layers.disable(7); }
+  if (P2.hyperVision > 0) { P2.cam.layers.enable(3); P2.cam.layers.enable(5); P2.cam.layers.enable(7); }
+  else { P2.cam.layers.disable(3); P2.cam.layers.disable(5); P2.cam.layers.disable(7); }
+  if (P3 && P3.hyperVision > 0) { P3.cam.layers.enable(3); P3.cam.layers.enable(4); P3.cam.layers.enable(5); }
+  else if (P3) { P3.cam.layers.disable(3); P3.cam.layers.disable(4); P3.cam.layers.disable(5); }
   const vp1 = document.getElementById('viewport-p1'); chkR(r1, P1.cam, vp1, P1.vmCam, composer1); 
   
   if (composer1 && !isMobile) { composer1.render(); }
@@ -2656,6 +2827,15 @@ function loop(ts) {
     r2.clearDepth();
     r2.render(vmScene, P2.vmCam);
     if (_hudTick) { updateRadar(P2); updateHUD(P2); }
+  }
+  if (splitMode === 2) {
+    const vp3 = document.getElementById('viewport-p3');
+    chkR(r3, P3.cam, vp3, P3.vmCam, composer3);
+    if (composer3 && !isMobile) { composer3.render(); }
+    else { r3.clear(); r3.render(scene, P3.cam); }
+    r3.clearDepth();
+    r3.render(vmScene, P3.vmCam);
+    if (_hudTick) { updateRadar(P3); updateHUD(P3); }
   }
 }
 
@@ -2713,6 +2893,9 @@ function computeAimAssist(p, isAimingHold) {
     if (splitActive) {
         const op = p.idx === 0 ? P2 : P1;
         if (op && !op.dead) candidates.push({ x: op.cam.position.x, y: op.cam.position.y - 0.5, z: op.cam.position.z });
+    }
+    if (splitMode === 2 && P3 && p !== P3 && !P3.dead) {
+        candidates.push({ x: P3.cam.position.x, y: P3.cam.position.y - 0.5, z: P3.cam.position.z });
     }
     for (const c of candidates) {
         const dx = c.x - camPos.x, dy = c.y - camPos.y, dz = c.z - camPos.z;
